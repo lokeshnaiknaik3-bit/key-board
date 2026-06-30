@@ -1,0 +1,162 @@
+opencv-python>=4.8.0
+mediapipe==0.10.9
+numpy>=1.24.0
+pyautogui>=0.9.54
+pynput>=1.7.7
+🎯 Project Title
+Virtual Keyboard on Air using Python
+🧠 Concept Overview
+
+This project allows you to type in the air using your fingers — without touching a physical keyboard.
+It tracks your hand movements using the webcam and uses pinch gestures (thumb + index finger) to simulate key presses on a virtual keyboard displayed on the screen.
+
+It’s an AI + Computer Vision project combining:
+
+OpenCV → for camera and visual rendering
+
+MediaPipe → for real-time hand landmark detection
+
+PyAutoGUI → for simulating keypresses on the computer
+
+🧩 Modules Used
+Module	Purpose
+cv2 (OpenCV)	Captures video from the webcam and displays visual feedback
+mediapipe	Tracks hand landmarks (like finger tips) in real-time
+pyautogui	Simulates keyboard typing in the operating system
+numpy	Handles image matrix operations
+time, math	Used for timing and geometric distance calculations
+💡 How It Works
+Step-by-Step Flow:
+
+Capture Video
+
+The webcam feed is read using OpenCV (cv2.VideoCapture).
+
+Each frame is processed in real-time.
+
+Detect Hand Landmarks
+
+Using MediaPipe Hands, it identifies 21 key points on your hand.
+
+The main points used are:
+
+Index Finger Tip → Landmark ID 8
+
+Thumb Tip → Landmark ID 4
+
+Measure Distance (Pinch Detection)
+
+The Euclidean distance between the index tip and thumb tip is calculated.
+
+If the distance is less than a threshold, it’s considered a “click” gesture.
+
+If the distance is greater, it’s considered “released.”
+
+Keyboard Layout
+
+A virtual keyboard is drawn on the camera window using cv2.rectangle and cv2.putText.
+
+Each key has a defined position (x, y, width, height).
+
+Special keys like Space, Backspace, Enter, and Clear are also included.
+
+Hover and Click Detection
+
+When your index finger hovers over a key, it highlights the key.
+
+If you pinch while hovering, that key is “pressed.”
+
+The label of the key is added to a typed text buffer.
+
+Simulated Typing
+
+pyautogui types the pressed key in real time (e.g., into Notepad or any active text area).
+
+Display Output
+
+Two windows are displayed:
+
+Virtual Keyboard (Camera Feed) → shows your hand and keys.
+
+Typed Text Window → shows the text you’ve typed so far.
+
+⚙️ Main Components Explained
+1️⃣ Hand Tracking
+mp_hands = mp.solutions.hands
+hands = mp_hands.Hands(max_num_hands=1)
+
+
+This initializes MediaPipe’s hand detection model for one hand.
+
+2️⃣ Pinch Gesture
+dist = measure_distance(index_point, thumb_point)
+if dist < PINCH_DISTANCE_THRESHOLD:
+    # Trigger key click
+
+
+When the thumb and index finger come close, the program considers it a “click.”
+
+3️⃣ Keyboard Drawing
+def draw_keyboard(frame, keys, hover_index, clicked_index):
+    # Draw each key box and label on the frame
+
+
+This function visually displays the virtual keyboard on the webcam feed.
+
+4️⃣ Typing Simulation
+def simulate_keypress(label):
+    pyautogui.typewrite(label)
+
+
+When you pinch over a letter, it simulates that key being pressed on your computer.
+
+5️⃣ Text Display
+typed_canvas = draw_typed_window(typed_text)
+cv2.imshow(WINDOW_TITLE_TYPED, typed_canvas)
+
+
+A second window shows everything you have typed so far using the virtual keyboard.
+
+🧭 Project Output
+
+You’ll see:
+
+A live camera window showing your hand and the virtual keyboard.
+
+A text window showing the words you typed.
+
+When you pinch your fingers over a key, it types that letter.
+
+🧰 Installation Commands
+
+Make sure you install the required libraries:
+
+pip install opencv-python mediapipe pyautogui numpy
+
+
+Then run:
+
+python air_keyboard.py
+
+🧑‍💻 Use Cases
+
+Touchless virtual typing interfaces
+
+Accessibility tools for physically challenged users
+
+Gesture-controlled applications
+
+AI-based human–computer interaction systems
+
+📊 Advantages
+
+✅ No physical contact needed (touchless input)
+✅ Real-time performance using webcam
+✅ Works on any system with a camera
+✅ Can integrate with any typing or control application
+
+⚠️ Limitations
+
+⚙️ Requires good lighting for accurate hand detection
+📷 May lag on low-end hardware
+✋ Needs proper hand positioning and steady gestures
